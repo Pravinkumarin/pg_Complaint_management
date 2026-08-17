@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestly — Apartment / PG Complaint Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">Nestly Complaints</span>
+        </div>
+        <button type="button" class="owner-toggle" id="owner-toggle-btn">
+          <span id="owner-toggle-icon">🔒</span>
+          <span id="owner-toggle-label">Owner Login</span>
+        </button>
+      </div>
+      <p class="brand-tagline">Report it. Track it. Get it fixed.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Toast for feedback messages -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ============ Submission Form ============ -->
+    <section class="card" id="form-card">
+      <div class="card-header">
+        <h2>Submit a Complaint</h2>
+        <span class="card-subtitle">Fill in the details below and we'll get on it</span>
+      </div>
+
+      <form id="complaint-form" novalidate>
+        <input type="hidden" id="complaint-id" value="" />
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="residentName">Resident Name *</label>
+            <input type="text" id="residentName" name="residentName" placeholder="e.g. Aditi Sharma" />
+            <span class="error-text" data-error-for="residentName"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="roomNumber">Room / Flat Number *</label>
+            <input type="text" id="roomNumber" name="roomNumber" placeholder="e.g. B-204" />
+            <span class="error-text" data-error-for="roomNumber"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="contact">Contact (phone or email) *</label>
+            <input type="text" id="contact" name="contact" placeholder="e.g. 9876543210" />
+            <span class="error-text" data-error-for="contact"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="category">Category *</label>
+            <select id="category" name="category">
+              <option value="">Select a category</option>
+            </select>
+            <span class="error-text" data-error-for="category"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" rows="3" placeholder="Describe the issue in detail..."></textarea>
+            <span class="error-text" data-error-for="description"></span>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="additionalInfo">Additional Information (optional)</label>
+            <textarea id="additionalInfo" name="additionalInfo" rows="2" placeholder="Anything else worth mentioning?"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Submit Complaint</button>
+          <button type="button" class="btn btn-ghost" id="cancel-edit-btn" hidden>Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ Filters ============ -->
+    <section class="card" id="filters-card">
+      <div class="card-header">
+        <h2>Your Complaints</h2>
+        <span class="card-subtitle" id="results-count">0 complaints</span>
+      </div>
+
+      <div class="filters-bar">
+        <input type="text" id="search-input" placeholder="Search by name, room, or description..." />
+
+        <select id="filter-category">
+          <option value="">All Categories</option>
+        </select>
+
+        <select id="filter-status">
+          <option value="">All Statuses</option>
+        </select>
+
+        <select id="filter-priority">
+          <option value="">All Priorities</option>
+        </select>
+
+        <select id="sort-select">
+          <option value="createdAt-desc">Newest First</option>
+          <option value="createdAt-asc">Oldest First</option>
+          <option value="priority-desc">Priority: High → Low</option>
+        </select>
+
+        <button type="button" class="btn btn-ghost" id="reset-filters-btn">Reset</button>
+      </div>
+    </section>
+
+    <!-- ============ Complaint List ============ -->
+    <section id="list-section">
+      <div id="loading-state" class="state-message">Loading complaints...</div>
+      <div id="empty-state" class="state-message" hidden>No complaints found. Try adjusting your filters, or submit a new one above.</div>
+      <div id="complaint-list" class="complaint-grid"></div>
+    </section>
+  </main>
+
+  <!-- ============ Details Modal ============ -->
+  <div id="details-modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ Delete Confirm Modal ============ -->
+  <div id="confirm-modal" class="modal-overlay" hidden>
+    <div class="modal modal-small" role="dialog" aria-modal="true">
+      <h3>Cancel this complaint?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Yes, cancel it</button>
+        <button type="button" class="btn btn-ghost" id="confirm-cancel-btn">Keep it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Owner PIN Modal ============ -->
+  <div id="pin-modal" class="modal-overlay" hidden>
+    <div class="modal modal-small" role="dialog" aria-modal="true">
+      <h3 id="pin-modal-title">Owner Login</h3>
+      <p id="pin-modal-subtitle">Enter the 4-digit owner PIN to mark complaints done or delete them.</p>
+      <form id="pin-form">
+        <div class="form-field">
+          <input
+            type="password"
+            id="pin-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            placeholder="••••"
+            class="pin-input"
+            autocomplete="off"
+          />
+          <span class="error-text" id="pin-error"></span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Unlock</button>
+          <button type="button" class="btn btn-ghost" id="pin-cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Nestly Complaints &mdash; Capstone Project (Frontend + Express API, file-backed store)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

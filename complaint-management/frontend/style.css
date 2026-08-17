@@ -1,0 +1,616 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+/* ---------------------------------------------------------------------
+   Design tokens
+   Palette: pine green (primary / trust, maintenance), warm mustard
+   (accent / attention), clay-red (urgent), parchment surface.
+   Display face: Fraunces (notice-board character). Body: Inter.
+   Utility/mono: IBM Plex Mono for room numbers & ids.
+--------------------------------------------------------------------- */
+:root {
+  --ink: #1c2321;
+  --pine-900: #17322c;
+  --pine-700: #244c42;
+  --pine-500: #2f6357;
+  --pine-100: #e3ede9;
+  --mustard: #c9971f;
+  --mustard-100: #faf1d9;
+  --clay: #b3492f;
+  --clay-100: #f7e4de;
+  --slate-600: #5b665f;
+  --bg: #f3f2ec;
+  --surface: #ffffff;
+  --border: #e1ded2;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(23, 50, 44, 0.06), 0 6px 20px rgba(23, 50, 44, 0.06);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(23, 50, 44, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+/* ---------------------------- Header ---------------------------- */
+.app-header {
+  background: var(--pine-900);
+  color: #fdfcf8;
+  border-bottom: 4px solid var(--mustard);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.owner-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fdfcf8;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.owner-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.owner-toggle.unlocked {
+  background: var(--mustard);
+  border-color: var(--mustard);
+  color: var(--pine-900);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--mustard);
+  color: var(--pine-900);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.2px;
+}
+
+.brand-tagline {
+  margin: 0;
+  padding-left: 46px;
+  color: #cfd8d2;
+  font-size: 14px;
+}
+
+/* ---------------------------- Layout ----------------------------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 14px;
+}
+
+.card-header h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0;
+  color: var(--pine-900);
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--slate-600);
+}
+
+/* ---------------------------- Form ------------------------------- */
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 220px;
+}
+
+.form-field-full {
+  flex-basis: 100%;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pine-900);
+}
+
+input[type="text"],
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fffdf8;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  font-family: var(--font-body);
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--pine-500);
+  box-shadow: 0 0 0 3px var(--pine-100);
+  outline: none;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--clay);
+  background: var(--clay-100);
+}
+
+.error-text {
+  min-height: 16px;
+  font-size: 12.5px;
+  color: var(--clay);
+  font-weight: 500;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------- Buttons ----------------------------- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--pine-700);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--pine-900);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--pine-900);
+}
+
+.btn-ghost:hover {
+  border-color: var(--pine-500);
+  background: var(--pine-100);
+}
+
+.btn-danger {
+  background: var(--clay);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #8f3722;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+/* ---------------------------- Filters ------------------------------ */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters-bar input,
+.filters-bar select {
+  flex: 1 1 160px;
+}
+
+#search-input {
+  flex: 2 1 220px;
+}
+
+/* ---------------------------- List / cards -------------------------- */
+.state-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--slate-600);
+  font-size: 14.5px;
+}
+
+.complaint-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.complaint-card {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 18px 18px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* Signature element: a tag-stub on the left edge colored by priority,
+   like a hardware-store repair ticket, with a punched hole. */
+.complaint-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: var(--priority-color, var(--slate-600));
+}
+
+.complaint-card::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 1.5px var(--border);
+}
+
+.complaint-card[data-priority="High"] { --priority-color: var(--clay); }
+.complaint-card[data-priority="Medium"] { --priority-color: var(--mustard); }
+.complaint-card[data-priority="Low"] { --priority-color: var(--pine-500); }
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-category {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--pine-900);
+}
+
+.card-room {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--pine-100);
+  color: var(--pine-900);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--ink);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  min-height: 3.6em;
+}
+
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--slate-600);
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status-Open { background: var(--clay-100); color: var(--clay); }
+.status-In.Progress,
+.status-In-Progress { background: var(--mustard-100); color: #8a6a10; }
+.status-Resolved { background: var(--pine-100); color: var(--pine-700); }
+.status-Cancelled { background: #e8e6de; color: var(--slate-600); }
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------- Toast ------------------------------- */
+.toast {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 200;
+  background: var(--pine-900);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: 320px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.error {
+  background: var(--clay);
+}
+
+.toast.success {
+  background: var(--pine-700);
+}
+
+/* ---------------------------- Modal ------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 30, 27, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-small {
+  max-width: 360px;
+}
+
+.pin-input {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 10px;
+  text-align: center;
+  padding: 12px;
+}
+
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--mustard);
+  border: 1px solid var(--mustard);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.resolved-date {
+  font-size: 11.5px;
+  color: var(--pine-700);
+  font-weight: 500;
+}
+
+.locked-hint {
+  font-size: 11.5px;
+  color: var(--slate-600);
+  font-style: italic;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--slate-600);
+}
+
+.modal-close:hover {
+  color: var(--ink);
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--pine-900);
+  margin: 0 0 4px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 14px;
+}
+
+.detail-row span:first-child {
+  color: var(--slate-600);
+  font-weight: 500;
+}
+
+.detail-row span:last-child {
+  text-align: right;
+  font-weight: 500;
+  max-width: 60%;
+}
+
+.status-update-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.status-update-row select {
+  flex: 1 1 auto;
+}
+
+/* ---------------------------- Footer ------------------------------- */
+.app-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12.5px;
+  color: var(--slate-600);
+}
+
+/* ---------------------------- Responsive ---------------------------- */
+@media (max-width: 640px) {
+  .header-inner { padding: 18px 16px; }
+  .brand-name { font-size: 21px; }
+  .container { padding: 20px 14px 40px; }
+  .card { padding: 18px; }
+  .form-actions { flex-direction: column; }
+  .form-actions .btn { width: 100%; }
+  .filters-bar { flex-direction: column; }
+  .complaint-grid { flex-direction: column; }
+  .complaint-card { max-width: 100%; }
+  .toast { left: 14px; right: 14px; max-width: none; }
+}

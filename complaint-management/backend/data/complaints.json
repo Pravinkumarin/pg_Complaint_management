@@ -1,0 +1,47 @@
+{
+  "nextId": 5,
+  "complaints": [
+    {
+      "id": 1,
+      "residentName": "Aditi Sharma",
+      "roomNumber": "B-204",
+      "contact": "9876543210",
+      "category": "Plumbing",
+      "description": "Kitchen sink is leaking continuously since morning.",
+      "priority": "High",
+      "status": "Open",
+      "additionalInfo": "Water is pooling near the cabinet.",
+      "createdAt": "2026-08-16T06:00:00.000Z",
+      "updatedAt": "2026-08-16T06:00:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": 2,
+      "residentName": "Rohan Mehta",
+      "roomNumber": "A-101",
+      "contact": "9123456780",
+      "category": "Internet",
+      "description": "Wi-Fi has been down in the whole wing since last night.",
+      "priority": "Medium",
+      "status": "Resolved",
+      "additionalInfo": "",
+      "createdAt": "2026-08-16T06:00:00.000Z",
+      "updatedAt": "2026-08-16T14:20:29.940Z",
+      "resolvedAt": "2026-08-16T14:20:29.940Z"
+    },
+    {
+      "id": 3,
+      "residentName": "Priya Nair",
+      "roomNumber": "C-305",
+      "contact": "9988776655",
+      "category": "Housekeeping",
+      "description": "Common corridor on the 3rd floor has not been cleaned in 3 days.",
+      "priority": "Low",
+      "status": "Resolved",
+      "additionalInfo": "Reported earlier via warden too.",
+      "createdAt": "2026-08-16T06:00:00.000Z",
+      "updatedAt": "2026-08-16T06:00:00.000Z",
+      "resolvedAt": "2026-08-16T07:30:00.000Z"
+    }
+  ]
+}
